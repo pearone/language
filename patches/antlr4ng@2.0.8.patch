@@ -1,0 +1,119 @@
+diff --git a/dist/ParserRuleContext.d.ts b/dist/ParserRuleContext.d.ts
+index ecf0999743e08308d5bd9eb1e0a03e6c4aa2597d..fe849fb1f8d79be4a5e2ba51a8453222691f569b 100644
+--- a/dist/ParserRuleContext.d.ts
++++ b/dist/ParserRuleContext.d.ts
+@@ -31,55 +31,63 @@ import { ErrorNode } from "./tree/ErrorNode.js";
+  *  satisfy the superclass interface.
+  */
+ export declare class ParserRuleContext extends RuleContext {
+-    static readonly EMPTY: ParserRuleContext;
+-    start: Token | null;
+-    stop: Token | null;
+-    /**
+-     * The exception that forced this rule to return. If the rule successfully
+-     * completed, this is {@code null}.
+-     */
+-    exception: RecognitionException | null;
+-    constructor();
+-    constructor(parent: ParserRuleContext | null, invokingStateNumber: number);
+-    get parent(): ParserRuleContext | null;
+-    set parent(parent: ParserRuleContext | null);
+-    copyFrom(ctx: ParserRuleContext): void;
+-    enterRule(_listener: ParseTreeListener): void;
+-    exitRule(_listener: ParseTreeListener): void;
+-    /**
+-     * Add a parse tree node to this as a child.  Works for
+-     *  internal and leaf nodes. Does not set parent link;
+-     *  other add methods must do that. Other addChild methods
+-     *  call this.
+-     *
+-     *  We cannot set the parent pointer of the incoming node
+-     *  because the existing interfaces do not have a setParent()
+-     *  method and I don't want to break backward compatibility for this.
+-     */
+-    addAnyChild<T extends ParseTree>(t: T): T;
+-    addChild(child: RuleContext): RuleContext;
+-    /**
+-     * Used by enterOuterAlt to toss out a RuleContext previously added as
+-     * we entered a rule. If we have // label, we will need to remove
+-     * generic ruleContext object.
+-     */
+-    removeLastChild(): void;
+-    addTokenNode(token: Token): TerminalNode;
+-    /**
+-     * Add a child to this node based upon badToken.  It
+-     *  creates a ErrorNode rather than using
+-     *  {@link Parser#createErrorNode(ParserRuleContext, Token)}. I'm leaving this
+-     *  in for compatibility but the parser doesn't use this anymore.
+-     *
+-     * @deprecated
+-     */
+-    addErrorNode(errorNode: ErrorNode): ErrorNode;
+-    getChild(i: number): RuleContext | null;
+-    getChild<T extends ParseTree>(i: number, type: new (...args: unknown[]) => T): T | null;
+-    getToken(ttype: number, i: number): TerminalNode | null;
+-    getTokens(ttype: number): TerminalNode[];
+-    getRuleContext<T extends ParserRuleContext>(index: number, ctxType: new (...args: unknown[]) => T): T | null;
+-    getRuleContexts<T extends ParserRuleContext>(ctxType: new (...args: unknown[]) => T): T[];
+-    getChildCount(): number;
+-    getSourceInterval(): Interval;
++  static readonly EMPTY: ParserRuleContext;
++  start: Token | null;
++  stop: Token | null;
++  /**
++   * The exception that forced this rule to return. If the rule successfully
++   * completed, this is {@code null}.
++   */
++  exception: RecognitionException | null;
++  constructor();
++  constructor(parent: ParserRuleContext | null, invokingStateNumber: number);
++  get parent(): ParserRuleContext | null;
++  set parent(parent: ParserRuleContext | null);
++  copyFrom(ctx: ParserRuleContext): void;
++  enterRule(_listener: ParseTreeListener): void;
++  exitRule(_listener: ParseTreeListener): void;
++  /**
++   * Add a parse tree node to this as a child.  Works for
++   *  internal and leaf nodes. Does not set parent link;
++   *  other add methods must do that. Other addChild methods
++   *  call this.
++   *
++   *  We cannot set the parent pointer of the incoming node
++   *  because the existing interfaces do not have a setParent()
++   *  method and I don't want to break backward compatibility for this.
++   */
++  addAnyChild<T extends ParseTree>(t: T): T;
++  addChild(child: RuleContext): RuleContext;
++  /**
++   * Used by enterOuterAlt to toss out a RuleContext previously added as
++   * we entered a rule. If we have // label, we will need to remove
++   * generic ruleContext object.
++   */
++  removeLastChild(): void;
++  addTokenNode(token: Token): TerminalNode;
++  /**
++   * Add a child to this node based upon badToken.  It
++   *  creates a ErrorNode rather than using
++   *  {@link Parser#createErrorNode(ParserRuleContext, Token)}. I'm leaving this
++   *  in for compatibility but the parser doesn't use this anymore.
++   *
++   * @deprecated
++   */
++  addErrorNode(errorNode: ErrorNode): ErrorNode;
++  getChild(i: number): RuleContext | null;
++  getChild<T extends ParseTree>(
++    i: number,
++    type: new (...args: any[]) => T
++  ): T | null;
++  getToken(ttype: number, i: number): TerminalNode | null;
++  getTokens(ttype: number): TerminalNode[];
++  getRuleContext<T extends ParserRuleContext>(
++    index: number,
++    ctxType: new (...args: any[]) => T
++  ): T | null;
++  getRuleContexts<T extends ParserRuleContext>(
++    ctxType: new (...args: any[]) => T
++  ): T[];
++  getChildCount(): number;
++  getSourceInterval(): Interval;
+ }

@@ -1,0 +1,23 @@
+{
+    "name": "language",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "build:worker": "pnpm --filter @dpdfe/language-worker build",
+        "build:grammar": "pnpm --filter @dpdfe/language-grammar build",
+        "build:grammar:mysql": "pnpm --filter @dpdfe/language-grammar build:mysql",
+        "build:grammar:split": "pnpm --filter @dpdfe/language-grammar build:split",
+        "compile": "pnpm --filter @dpdfe/language-grammar compile",
+        "dev:parser": "pnpm --filter @dpdfe/language-parser dev",
+        "dev:sample": "pnpm --filter sample dev",
+        "test": "pnpm --filter @dpdfe/language-parser test",
+        "test:mysql": "pnpm --filter @dpdfe/language-parser test:mysql",
+        "dev": "pnpm run dev:sample & pnpm run dev:parser",
+        "pub": "pnpm --filter @dpdfe/language-parser pub",
+        "pub:worker": "pnpm --filter @dpdfe/language-worker pub"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+}

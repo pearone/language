@@ -1,0 +1,29 @@
+{
+    "name": "@dpdfe/language-grammar",
+    "version": "0.0.3",
+    "description": "antlr语言集",
+    "main": "./dist/index.js",
+    "types": "./dist/types",
+    "scripts": {
+        "hive": "./script/hive.sh",
+        "mysql": "./script/mysql.sh",
+        "split": "./script/split.sh && ./script/hive-split.sh",
+        "grammar": "pnpm run hive && pnpm run mysql && pnpm run split",
+        "compile": "rimraf dist && tsc --project .",
+        "pub": "npm publish --registry http://ires.58corp.com/repository/npm/",
+        "cp": "cp -r ./build/* ../parser/src/grammar",
+        "build": "pnpm run hive & pnpm run mysql && pnpm run cp",
+        "build:mysql": "pnpm run mysql && pnpm run cp",
+        "build:hive": "pnpm run hive && pnpm run cp",
+        "build:split": "pnpm run split && pnpm run cp"
+    },
+    "author": "@dpdfe",
+    "license": "ISC",
+    "devDependencies": {
+        "antlr4ng-cli": "^1.0.7",
+        "rimraf": "^5.0.5"
+    },
+    "dependencies": {
+        "antlr4ng": "2.0.11"
+    }
+}

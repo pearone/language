@@ -1,0 +1,25 @@
+{
+	"$schema": "http://json.schemastore.org/tsconfig",
+	"compilerOptions": {
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"lib": ["es2018", "dom", "esnext.asynciterable"],
+		"module": "commonjs",
+		"moduleResolution": "node",
+		"preserveConstEnums": true,
+		"resolveJsonModule": true,
+		"sourceMap": false,
+		"strict": true,
+		"target": "es2017",
+		"outDir": "./dist",
+		"declaration": true,
+		"declarationDir": "./dist/types"
+	},
+	"include": ["src/hivesql", "index.ts"],
+	"exclude": [
+		"node_modules",
+		"script",
+		"src/hivesql/g4",
+		"src/hivesql/examples"
+	]
+}

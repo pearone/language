@@ -1,0 +1,23 @@
+{
+    "compileOnSave": true,
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "jsx": "preserve",
+        "moduleResolution": "Node",
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "useDefineForClassFields": true,
+        "emitDeclarationOnly": true,
+        "lib": ["DOM", "DOM.Iterable", "ESNext"],
+        "strictPropertyInitialization": false,
+        "skipLibCheck": true,
+        "baseUrl": ".",
+        "outDir": "./dist",
+        "declaration": true,
+        "declarationDir": "./dist/types"
+    },
+    "exclude": ["node_modules", "dist", "vite.config.ts"]
+}

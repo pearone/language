@@ -1,0 +1,12 @@
+grammar:
+【-】1. use [db]
+【-】2. (select column.[id])
+【-】3. sum([id])
+【 】4. type 关键字处理
+【 】5. with 关键字处理
+
+monaco:
+1. 排序
+2. 清除缓存
+3. 切换mysql worker
+4. 使用探查token

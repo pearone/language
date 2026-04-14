@@ -1,0 +1,49 @@
+{
+    "name": "@dpdfe/language-parser",
+    "version": "0.0.78",
+    "type": "module",
+    "scripts": {
+        "build": "rm -rf dist && run-p build:*",
+        "build:ts": "tsc -p tsconfig.json",
+        "build:js": "vite build",
+        "dev": "run-p watch:ts watch:js",
+        "pub": "npm run build && npm publish --registry http://ires.58corp.com/repository/npm/",
+        "watch:ts": "tsc -w",
+        "watch:js": "vite build --watch",
+        "test:mysql": "vitest --dir ./test/mysql",
+        "test:hive": "vitest --dir ./test/hive",
+        "test": "vitest"
+    },
+    "main": "./dist/index.umd.js",
+    "module": "./dist/index.es.js",
+    "types": "./dist/types/parser/src/index.d.ts",
+    "files": [
+        "dist/index.*",
+        "dist/types/*",
+        "src/index.*",
+        "LICENSE",
+        "CHANGELOG.md",
+        "README.md"
+    ],
+    "author": "@dpdfe",
+    "license": "ISC",
+    "dependencies": {
+        "antlr4-c3": "3.3.7",
+        "antlr4ng": "2.0.11"
+    },
+    "devDependencies": {
+        "@types/node": "^20.9.0",
+        "@typescript-eslint/eslint-plugin": "^6.10.0",
+        "@typescript-eslint/parser": "^6.10.0",
+        "antlr4ng-cli": "^1.0.7",
+        "eslint": "^8.56.0",
+        "monaco-editor": "^0.44.0",
+        "npm-run-all": "^4.1.5",
+        "shx": "^0.3.4",
+        "tslib": "^2.6.2",
+        "typescript": "^5.3.3",
+        "vite": "^4.5.0",
+        "vite-plugin-node-polyfills": "^0.19.0",
+        "vitest": "^1.4.0"
+    }
+}

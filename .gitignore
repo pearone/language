@@ -1,0 +1,15 @@
+node_modules
+dist
+**/.antlr/
+
+# 系统文件
+*.DS_Store
+
+# 构建产物
+packages/grammar/build/
+
+# 敏感凭证
+packages/worker/.npmrc
+
+# 多余的锁文件
+yarn.lock
